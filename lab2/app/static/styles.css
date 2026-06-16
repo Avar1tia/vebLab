@@ -1,0 +1,11 @@
+body {
+    font-size: 1.05rem;
+}
+
+main {
+    min-height: calc(100vh - 130px);
+}
+
+.content-width {
+    max-width: 760px;
+}

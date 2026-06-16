@@ -1,0 +1,45 @@
+{% macro field_errors(errors, name) -%}
+  {% if errors.get(name) %}<div class="invalid-feedback">{{ errors[name] }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro user_form(data, roles, errors, create=True) %}
+  {% if create %}
+    <div class="mb-3">
+      <label class="form-label" for="login">Логин</label>
+      <input class="form-control {% if errors.get('login') %}is-invalid{% endif %}" id="login" name="login" value="{{ data.get('login', '') }}" required>
+      {{ field_errors(errors, 'login') }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="password">Пароль</label>
+      <input class="form-control {% if errors.get('password') %}is-invalid{% endif %}" id="password" name="password" type="password" required>
+      {{ field_errors(errors, 'password') }}
+    </div>
+  {% endif %}
+  <div class="mb-3">
+    <label class="form-label" for="last_name">Фамилия</label>
+    <input class="form-control {% if errors.get('last_name') %}is-invalid{% endif %}" id="last_name" name="last_name" value="{{ data.get('last_name', '') }}" required>
+    {{ field_errors(errors, 'last_name') }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="first_name">Имя</label>
+    <input class="form-control {% if errors.get('first_name') %}is-invalid{% endif %}" id="first_name" name="first_name" value="{{ data.get('first_name', '') }}" required>
+    {{ field_errors(errors, 'first_name') }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="middle_name">Отчество</label>
+    <input class="form-control" id="middle_name" name="middle_name" value="{{ data.get('middle_name', '') }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="role_id">Роль</label>
+    <select class="form-select" id="role_id" name="role_id" {% if role_disabled %}disabled{% endif %}>
+      <option value="">Без роли</option>
+      {% for role in roles %}
+        <option value="{{ role.id }}" {% if data.get('role_id') == role.id or data.get('role_id') == role.id|string %}selected{% endif %}>{{ role.name }}</option>
+      {% endfor %}
+    </select>
+    {% if role_disabled %}
+      <input type="hidden" name="role_id" value="{{ data.get('role_id', '') }}">
+    {% endif %}
+  </div>
+  <button class="btn btn-primary" type="submit">Сохранить</button>
+{% endmacro %}

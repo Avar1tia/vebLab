@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-width">
+  <h1 class="mb-4">Форма авторизации</h1>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="login">Логин</label>
+      <input class="form-control" id="login" name="login" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="password">Пароль</label>
+      <input class="form-control" id="password" name="password" type="password" required>
+    </div>
+    <button class="btn btn-primary">Отправить</button>
+  </form>
+  {% if submitted %}
+    <h2 class="h4 mt-4">Переданные параметры формы</h2>
+    <table class="table table-bordered">
+      {% for key, value in submitted.items() %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

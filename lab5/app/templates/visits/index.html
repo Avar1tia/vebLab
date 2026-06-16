@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Журнал посещений</h1>
+<p>
+  <a href="{{ url_for('visits.pages_report') }}">Отчет по страницам</a> |
+  <a href="{{ url_for('visits.users_report') }}">Отчет по пользователям</a>
+</p>
+<table class="table table-striped">
+  <thead><tr><th>№</th><th>Пользователь</th><th>Страница</th><th>Дата</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ (page - 1) * 10 + loop.index }}</td>
+        <td>{{ [row.last_name, row.first_name, row.middle_name]|select|join(' ') or 'Неаутентифицированный пользователь' }}</td>
+        <td>{{ row.path }}</td>
+        <td>{{ row.created_at[:19].replace('T', ' ') }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<nav>
+  {% for p in range(1, pages + 1) %}
+    <a class="btn btn-sm {{ 'btn-primary' if p == page else 'btn-outline-primary' }}" href="{{ url_for('visits.index_visits', page=p) }}">{{ p }}</a>
+  {% endfor %}
+</nav>
+{% endblock %}

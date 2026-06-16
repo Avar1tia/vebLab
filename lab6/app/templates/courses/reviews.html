@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% from 'pagination.html' import render_pagination %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex align-items-center mb-4">
+        <h1 class="mb-0">Отзывы о курсе "{{ course.name }}"</h1>
+        <a class="btn btn-outline-secondary ms-auto" href="{{ url_for('courses.show', course_id=course.id) }}">К курсу</a>
+    </div>
+
+    <form class="row g-3 mb-4" method="get">
+        <div class="col-md-4">
+            <label class="form-label" for="order">Порядок сортировки</label>
+            <select class="form-select" id="order" name="order">
+                <option value="new" {% if order == 'new' %}selected{% endif %}>по новизне</option>
+                <option value="positive" {% if order == 'positive' %}selected{% endif %}>сначала положительные</option>
+                <option value="negative" {% if order == 'negative' %}selected{% endif %}>сначала отрицательные</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary" type="submit">Применить</button>
+        </div>
+    </form>
+
+    {% for review in reviews %}
+        {% include 'courses/_review.html' %}
+    {% else %}
+        <p class="text-muted">Отзывов пока нет.</p>
+    {% endfor %}
+
+    {{ render_pagination(pagination, 'courses.reviews', {'course_id': course.id, 'order': order}) }}
+
+    {% include 'courses/_review_form.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% from '_form.html' import user_form %}
+{% block content %}
+<div class="form-wrapper">
+  <h1 class="mb-4">{{ 'Создание пользователя' if create else 'Редактирование пользователя' }}</h1>
+  <form method="post">{{ user_form(data, roles, errors, create) }}</form>
+</div>
+{% endblock %}

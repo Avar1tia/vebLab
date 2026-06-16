@@ -1,0 +1,29 @@
+{% if current_user.is_authenticated %}
+    {% if current_user_review %}
+        <h3 class="h5 mt-4">Ваш отзыв</h3>
+        {% set review = current_user_review %}
+        {% include 'courses/_review.html' %}
+    {% else %}
+        <h3 class="h5 mt-4">Оставить отзыв</h3>
+        <form method="post" action="{{ url_for('courses.create_review', course_id=course.id) }}">
+            <div class="mb-3">
+                <label class="form-label" for="rating">Оценка</label>
+                <select class="form-select" id="rating" name="rating">
+                    <option value="5" selected>отлично</option>
+                    <option value="4">хорошо</option>
+                    <option value="3">удовлетворительно</option>
+                    <option value="2">неудовлетворительно</option>
+                    <option value="1">плохо</option>
+                    <option value="0">ужасно</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="text">Текст отзыва</label>
+                <textarea class="form-control" id="text" name="text" rows="4" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+    {% endif %}
+{% else %}
+    <p class="text-muted">Чтобы оставить отзыв, войдите в систему.</p>
+{% endif %}

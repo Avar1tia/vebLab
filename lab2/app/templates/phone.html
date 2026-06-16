@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-width">
+  <h1 class="mb-4">Проверка номера телефона</h1>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="phone">Номер телефона</label>
+      <input class="form-control {% if error %}is-invalid{% endif %}" id="phone" name="phone" value="{{ value }}" required>
+      {% if error %}<div class="invalid-feedback">{{ error }}</div>{% endif %}
+    </div>
+    <button class="btn btn-primary">Проверить</button>
+  </form>
+  {% if formatted %}
+    <div class="alert alert-success mt-4">Отформатированный номер: <strong>{{ formatted }}</strong></div>
+  {% endif %}
+</div>
+{% endblock %}

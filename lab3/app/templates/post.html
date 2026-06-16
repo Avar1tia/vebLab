@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% macro render_comments(comments) %}
+  {% for comment in comments %}
+    <div class="d-flex mb-3">
+      <img class="comment-avatar me-3" src="{{ url_for('static', filename='images/avatar.jpg') }}" alt="Аватар">
+      <div>
+        <div class="fw-bold">{{ comment.author }}</div>
+        <p class="mb-2">{{ comment.text }}</p>
+        {% if comment.replies %}
+          <div class="ms-4">
+            {{ render_comments(comment.replies) }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+<article class="post-page">
+  <h1 class="mt-5">{{ post.title }}</h1>
+  <p>{{ post.author }}, {{ post.date.strftime('%d.%m.%Y') }}</p>
+
+  <img class="img-fluid rounded post-image my-3" src="{{ url_for('static', filename='images/' + post.image_id) }}" alt="Изображение поста">
+
+  <p class="mt-4">{{ post.text }}</p>
+
+  <div class="card my-4">
+    <div class="card-header">Оставьте комментарий</div>
+    <div class="card-body">
+      <form>
+        <textarea class="form-control mb-3" rows="3"></textarea>
+        <button type="button" class="btn btn-primary">Отправить</button>
+      </form>
+    </div>
+  </div>
+
+  {{ render_comments(post.comments) }}
+</article>
+{% endblock %}

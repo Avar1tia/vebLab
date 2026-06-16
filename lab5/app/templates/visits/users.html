@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mb-4">Отчет по пользователям</h1>
+<table class="table table-striped">
+  <thead><tr><th>№</th><th>Пользователь</th><th>Количество посещений</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ [row.last_name, row.first_name, row.middle_name]|select|join(' ') or 'Неаутентифицированный пользователь' }}</td>
+        <td>{{ row.count }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-primary" href="{{ url_for('visits.users_csv') }}">Экспорт в CSV</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mt-5 text-center">Об авторе</h1>
+<div class="row mt-4">
+  <div class="col-md-4 mb-3">
+    <img class="avatar" src="{{ url_for('static', filename='images/avatar.jpg') }}" alt="Автор">
+  </div>
+  <div class="col-md-8 d-flex align-items-center">
+    <p>
+      Здесь можно указать краткую информацию об авторе лабораторной работы:
+      ФИО, группу и дополнительные сведения.
+    </p>
+  </div>
+</div>
+{% endblock %}
